@@ -240,3 +240,67 @@ body {
         gap: 0.1rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Last row and the wide keys
+   The bottom row holds eleven keys, and Shift/Ctrl/Alt/Win were fixed at 9rem,
+   so the row ran past the right edge and the arrow labels spilled over their
+   neighbours. Below 1024px every key shares the row evenly and the labels are
+   clipped to one line.
+   --------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    #Shift1,
+    #Shift2,
+    #Control1,
+    #Control2,
+    #Alt1,
+    #Alt2,
+    #Win1,
+    #Win2,
+    #Fn1,
+    #Fn2 {
+        width: auto;
+        flex: 1.2 1 0;
+    }
+
+    .btn {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    /* The arrow keys carry two labels; show only the arrow on a phone. */
+    #Left,
+    #Down,
+    #Right,
+    #Up {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #Left,
+    #Down,
+    #Right,
+    #Up {
+        font-size: 0.75rem;
+    }
+
+    #Shift1,
+    #Shift2,
+    #Control1,
+    #Control2,
+    #Alt1,
+    #Alt2,
+    #Win1,
+    #Win2,
+    #Fn1,
+    #Fn2 {
+        flex: 1 1 0;
+        font-size: 0.6rem;
+    }
+}
