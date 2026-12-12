@@ -165,3 +165,78 @@ body {
 .lightFont {
   color: grey;
 }
+/* ---------------------------------------------------------------------------
+   Small-screen layout
+   .Row is 120% wide and every key is a fixed 4rem square, so on a phone the
+   rows overflowed and the keys overlapped each other — a tap landed on a
+   neighbouring key. Below 1024px the rows fit the container and the keys size
+   from the available width.
+   --------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .keyboardContainer {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.25rem;
+        box-sizing: border-box;
+    }
+
+    .Row {
+        width: 100%;
+        max-width: 100%;
+        gap: 0.15rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+        box-sizing: border-box;
+    }
+
+    .btn {
+        width: auto;
+        min-width: 0;
+        flex: 1 1 0;
+        height: 2.6rem;
+        padding: 0.15rem;
+        font-size: 0.85rem;
+        border-width: 0.1rem;
+        box-shadow: 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.4);
+        border-radius: 0.3rem;
+    }
+
+    .btn:active {
+        height: 2.6rem;
+    }
+
+    /* The wide keys keep a sensible share of the row. */
+    #BackSpace,
+    #CapsLock,
+    #Enter,
+    #Shift1,
+    #Shift2,
+    #Tab,
+    #Control1,
+    #Control2,
+    #Alt1,
+    #Alt2 {
+        flex: 1.6 1 0;
+        font-size: 0.7rem;
+    }
+
+    #SpaceBar {
+        flex: 4 1 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        height: 2.2rem;
+        font-size: 0.72rem;
+        padding: 0.1rem;
+    }
+
+    .btn:active {
+        height: 2.2rem;
+    }
+
+    .Row {
+        gap: 0.1rem;
+    }
+}
