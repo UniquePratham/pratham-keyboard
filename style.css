@@ -375,3 +375,39 @@ body {
         height: 2.3rem;
     }
 }
+
+/* Twelve letter keys in a 390px row leaves each 23px wide. Every row scrolls
+   horizontally below 1024px and the keys keep a tappable 44px minimum. */
+@media (max-width: 1024px) {
+    .Row {
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .Row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .Row .btn {
+        flex: 0 0 auto;
+        min-width: 2.75rem;
+        height: 2.6rem;
+    }
+
+    #SpaceBar {
+        min-width: 8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .Row .btn {
+        min-width: 2.5rem;
+        height: 2.3rem;
+    }
+
+    #SpaceBar {
+        min-width: 7rem;
+    }
+}
