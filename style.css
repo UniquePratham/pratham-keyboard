@@ -304,3 +304,45 @@ body {
         font-size: 0.6rem;
     }
 }
+
+/* The rows were still clipped at the edges because the container carried
+   padding and the keys had a 0.2rem border each side. */
+@media (max-width: 1024px) {
+    .webpageContainer {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    .keyboardContainer {
+        padding: 0.15rem;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .Row {
+        width: 100%;
+        padding: 0;
+        margin-top: 0.2rem;
+        gap: 0.1rem;
+    }
+
+    .btn {
+        border-width: 0.08rem;
+        padding: 0.05rem;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        font-size: 0.68rem;
+        border-width: 0.06rem;
+    }
+
+    .Row {
+        gap: 0.06rem;
+    }
+}
