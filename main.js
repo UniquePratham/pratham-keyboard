@@ -664,7 +664,15 @@ Down.addEventListener('click', () => {
     const tab = () => typeChar('\t');
     const space = () => typeChar(' ');
 
+    // These keys already had their own click handlers further up this file.
+    // Binding them again would run both, so they are skipped here.
+    const ALREADY_HANDLED = new Set([
+        'BackSpace', 'Enter', 'Tab', 'SpaceBar', 'Esc', 'Del',
+        'Left', 'Right', 'Up', 'Down',
+    ]);
+
     pad.querySelectorAll('button').forEach((btn) => {
+        if (ALREADY_HANDLED.has(btn.id)) return;
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             const id = btn.id || '';
