@@ -346,3 +346,32 @@ body {
         gap: 0.06rem;
     }
 }
+
+/* The function-key row packs 14 keys into one line, so each was only 23px
+   wide. Below 1024px that row scrolls inside its own container instead of
+   shrinking the keys below a tappable size. */
+@media (max-width: 1024px) {
+    .firstRow {
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .firstRow::-webkit-scrollbar {
+        display: none;
+    }
+
+    .firstRow .btn {
+        flex: 0 0 auto;
+        min-width: 2.75rem;
+        height: 2.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .firstRow .btn {
+        min-width: 2.5rem;
+        height: 2.3rem;
+    }
+}
